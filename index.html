@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Larder — Mise en place for home cooks</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #F5F0E8;
+    color: #1a1a1a;
+  }
+
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+
+  .serif { font-family: 'Playfair Display', Georgia, serif; }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    background: #F5F0E8;
+  }
+
+  nav .logo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #2D5016;
+  }
+
+  nav a {
+    font-size: 14px;
+    color: #666;
+    text-decoration: none;
+  }
+
+  nav a:hover { color: #2D5016; }
+
+  .btn {
+    background: #2D5016;
+    color: #F5F0E8;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: #2D5016;
+    border: 1.5px solid #2D5016;
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  /* HERO */
+  .hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 96px 48px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #2D5016;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: #2D5016;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+
+  .hero p {
+    font-size: 18px;
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 440px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .hero-note {
+    font-size: 12px;
+    color: #999;
+    margin-top: 16px;
+  }
+
+  /* PHONE MOCKUP */
+  .phone-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .phone {
+    width: 260px;
+    background: #fff;
+    border-radius: 40px;
+    border: 8px solid #1a1a1a;
+    padding: 40px 20px 32px;
+    box-shadow: 0 32px 64px rgba(0,0,0,0.12);
+  }
+
+  .phone-greeting {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #2D5016;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .phone-sub {
+    font-size: 11px;
+    color: #bbb;
+    margin-bottom: 20px;
+  }
+
+  .phone-week {
+    font-size: 9px;
+    color: #bbb;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .day-row {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .day-row .day { font-size: 10px; color: #bbb; margin-bottom: 2px; }
+  .day-row .meal { font-size: 12px; color: #888; }
+  .day-row.past .meal { text-decoration: line-through; color: #ccc; }
+
+  .day-row.today {
+    background: #2D5016;
+    border-color: #2D5016;
+  }
+  .day-row.today .day { color: rgba(255,255,255,0.6); }
+  .day-row.today .meal { color: #fff; font-weight: 600; font-size: 13px; }
+  .day-row.today .meta { font-size: 10px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+
+  .phone-strip {
+    background: #f8f8f6;
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+  }
+
+  .phone-strip .stat { text-align: center; }
+  .phone-strip .stat-val { font-size: 15px; font-weight: 600; color: #2D5016; }
+  .phone-strip .stat-lbl { font-size: 9px; color: #bbb; margin-top: 2px; }
+
+  /* DIVIDER */
+  .divider {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 48px;
+    border-top: 1px solid #e8e2d8;
+  }
+
+  /* HOW IT WORKS */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 48px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #2D5016;
+    margin-bottom: 12px;
+  }
+
+  .section h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #2D5016;
+    margin-bottom: 48px;
+    max-width: 500px;
+    line-height: 1.2;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .step-num {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: #e8e2d8;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .step h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+  }
+
+  .step p {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.6;
+  }
+
+  /* PHILOSOPHY */
+  .philosophy {
+    background: #2D5016;
+    padding: 80px 48px;
+  }
+
+  .philosophy-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .philosophy h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #F5F0E8;
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+
+  .philosophy p {
+    font-size: 16px;
+    color: rgba(245,240,232,0.7);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .philosophy-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .phil-stat {
+    border-top: 1px solid rgba(245,240,232,0.2);
+    padding-top: 24px;
+  }
+
+  .phil-stat-val {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: #F5F0E8;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .phil-stat-lbl {
+    font-size: 13px;
+    color: rgba(245,240,232,0.6);
+  }
+
+  /* PRICING */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .pricing-card {
+    background: #fff;
+    border: 1px solid #e8e2d8;
+    border-radius: 16px;
+    padding: 32px;
+  }
+
+  .pricing-card.featured {
+    background: #2D5016;
+    border-color: #2D5016;
+  }
+
+  .pricing-tier {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 8px;
+  }
+
+  .pricing-card.featured .pricing-tier { color: rgba(245,240,232,0.6); }
+
+  .pricing-price {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: #2D5016;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .pricing-card.featured .pricing-price { color: #F5F0E8; }
+
+  .pricing-period {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 24px;
+  }
+
+  .pricing-card.featured .pricing-period { color: rgba(245,240,232,0.6); }
+
+  .pricing-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .pricing-features li {
+    font-size: 14px;
+    color: #444;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pricing-card.featured .pricing-features li { color: rgba(245,240,232,0.8); }
+
+  .pricing-features li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2D5016;
+    flex-shrink: 0;
+  }
+
+  .pricing-card.featured .pricing-features li::before {
+    background: rgba(245,240,232,0.6);
+  }
+
+  .btn-cream {
+    background: #F5F0E8;
+    color: #2D5016;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+  }
+
+  .btn-full {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid #e8e2d8;
+    padding: 40px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  footer .logo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #2D5016;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: #999;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .hero { grid-template-columns: 1fr; padding: 48px 24px; gap: 48px; }
+    .hero h1 { font-size: 36px; }
+    .phone-wrap { display: none; }
+    .steps { grid-template-columns: 1fr; gap: 32px; }
+    .section { padding: 48px 24px; }
+    .philosophy { padding: 48px 24px; }
+    .philosophy-inner { grid-template-columns: 1fr; gap: 40px; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">larder</div>
+  <div style="display:flex;gap:32px;align-items:center;">
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#" class="btn">Join waitlist</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div>
+    <div class="hero-tag">Mise en place for home cooks</div>
+    <h1 class="serif">Your private chef.<br/>Minus the chef.</h1>
+    <p>Larder plans your entire week of lunches as one unit — every meal sharing ingredients deliberately, nothing going to waste, one shopping list for everything.</p>
+    <div class="hero-buttons">
+      <a href="#" class="btn">Join the waitlist</a>
+      <a href="#how" class="btn-outline">See how it works</a>
+    </div>
+    <p class="hero-note">Launching December 2026 · Free to start</p>
+  </div>
+
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-greeting">Good afternoon,<br/>Antoni.</div>
+      <div class="phone-sub">Here's your week.</div>
+      <div class="phone-week">This week · 23 Mar — 27 Mar</div>
+      <div class="day-row past">
+        <span class="day">Monday</span>
+        <span class="meal">Lemon Chicken Salad</span>
+      </div>
+      <div class="day-row past">
+        <span class="day">Tuesday</span>
+        <span class="meal">Chickpea Stir Fry</span>
+      </div>
+      <div class="day-row today">
+        <span class="day">TODAY · WEDNESDAY</span>
+        <span class="meal">Spiced Couscous Bowl</span>
+        <span class="meta">25 min · Mediterranean</span>
+      </div>
+      <div class="day-row">
+        <span class="day">Thursday</span>
+        <span class="meal">Lentil Sweet Potato</span>
+      </div>
+      <div class="day-row">
+        <span class="day">Friday</span>
+        <span class="meal">Chicken Pasta Salad</span>
+      </div>
+      <div class="phone-strip">
+        <div class="stat"><div class="stat-val">£22</div><div class="stat-lbl">est. cost</div></div>
+        <div class="stat"><div class="stat-val">5</div><div class="stat-lbl">lunches</div></div>
+        <div class="stat"><div class="stat-val">28m</div><div class="stat-lbl">avg. prep</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="section" id="how">
+  <div class="section-label">How it works</div>
+  <h2 class="serif">Three steps to a smarter week.</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Pick your ingredients</h3>
+      <p>Tell Larder two or three things you're feeling this week. Chicken, lemon, couscous — whatever sounds good. We handle the rest.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>We plan the week</h3>
+      <p>Larder builds five lunches that share ingredients deliberately. One shopping list, minimum waste, maximum variety — planned as a single unit.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Prep once, eat all week</h3>
+      <p>On Sunday, Larder gives you a prep guide — or suggests a Sunday dinner that preps your whole week as a natural by-product of cooking it.</p>
+    </div>
+  </div>
+</div>
+
+<div class="philosophy">
+  <div class="philosophy-inner">
+    <div>
+      <h2 class="serif">Built on food science. Not guesswork.</h2>
+      <p>Every ingredient in Larder's database is mapped to its underlying flavour compounds — the volatile molecules that determine why certain foods taste extraordinary together.</p>
+      <p>When Larder plans your week, it's not picking random recipes. It's engineering ingredient overlap using the same principles a Michelin-starred kitchen uses every day.</p>
+    </div>
+    <div class="philosophy-stats">
+      <div class="phil-stat">
+        <div class="phil-stat-val">141</div>
+        <div class="phil-stat-lbl">Ingredients mapped to flavour compounds</div>
+      </div>
+      <div class="phil-stat">
+        <div class="phil-stat-val">3,733</div>
+        <div class="phil-stat-lbl">Scientifically grounded ingredient pairings</div>
+      </div>
+      <div class="phil-stat">
+        <div class="phil-stat-val">37</div>
+        <div class="phil-stat-lbl">Cooking techniques with prep intelligence</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="pricing">
+  <div class="section-label">Pricing</div>
+  <h2 class="serif">Start free.<br/>Upgrade when you're ready.</h2>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-tier">Free</div>
+      <div class="pricing-price">£0</div>
+      <div class="pricing-period">forever</div>
+      <ul class="pricing-features">
+        <li>Weekly lunch planning</li>
+        <li>Flavour science insights</li>
+        <li>Shopping list</li>
+        <li>Sunday prep guide</li>
+      </ul>
+      <a href="#" class="btn-outline btn-full">Join waitlist</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-tier">Full day</div>
+      <div class="pricing-price">£5.99</div>
+      <div class="pricing-period">per month · £2.99 for students</div>
+      <ul class="pricing-features">
+        <li>Everything in free</li>
+        <li>Breakfast planning</li>
+        <li>Dinner planning</li>
+        <li>Full day shopping list</li>
+      </ul>
+      <a href="#" class="btn-cream">Join waitlist</a>
+    </div>
+  </div>
+</div>
+
+<div style="border-top: 1px solid #e8e2d8;">
+  <footer>
+    <div class="logo">larder</div>
+    <p>Launching December 2026 · Made with care</p>
+    <p style="font-size:12px;color:#bbb;">© 2026 Larder</p>
+  </footer>
+</div>
+
+</body>
+</html>
